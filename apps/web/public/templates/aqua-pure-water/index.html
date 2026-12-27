@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ store.name }} — Aqua Pure Hydration</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--vendora-bg, #F0F9FF); color: var(--vendora-text, #0C4A6E); font-family: var(--vendora-font-body, Inter, sans-serif); -webkit-font-smoothing: antialiased; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--vendora-primary, #0369A1); color: #FFFFFF; padding: 12px 26px; border-radius: var(--vendora-radius, 14px); text-decoration: none; font-weight: 600; font-size: 13px; border: none; cursor: pointer; }
+    .card { border: 1px solid rgba(0,0,0,0.09); border-radius: var(--vendora-radius, 14px); background: rgba(0,0,0,0.03); padding: 16px; }
+    .grid-prod { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+  </style>
+</head>
+<body>
+  <div id="vendora-sections-root">
+    <div data-vendora-section="announcement" style="background:var(--vendora-primary, #0369A1);color:#FFFFFF;padding:9px 16px;text-align:center;font-size:12px;font-weight:500;">
+      <span data-vendora-field="text">Same-day delivery in Baku · 100% live ERP inventory sync</span>
+    </div>
+
+    <header data-vendora-section="header" style="border-bottom:1px solid rgba(0,0,0,0.09);padding:18px 0;">
+      <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="width:30px;height:30px;border-radius:var(--vendora-radius, 14px);background:var(--vendora-primary, #0369A1);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">{{ store.name | slice: 0, 2 | upcase }}</span>
+          <strong data-vendora-field="brandName" style="font-size:16px;letter-spacing:-0.02em;">{{ store.name }}</strong>
+        </div>
+        <nav style="display:flex;gap:22px;font-size:13px;opacity:0.8;">
+          <span>Home</span><span>Catalog</span><span>About</span><span>Contact</span>
+        </nav>
+        <span class="btn" style="padding:8px 16px;font-size:12px;">Cart (0)</span>
+      </div>
+    </header>
+
+    <section data-vendora-section="hero" style="padding:72px 0;border-bottom:1px solid rgba(0,0,0,0.09);">
+      <div class="container" style="text-align:center;max-width:740px;">
+        <span data-vendora-field="badge" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid rgba(0,0,0,0.09);color:var(--vendora-secondary, #0EA5E9);font-size:11px;font-weight:600;margin-bottom:16px;">Water & Beverage · Product-First</span>
+        <h1 data-vendora-field="title" style="font-size:44px;line-height:1.1;margin:0 0 16px;letter-spacing:-0.03em;font-family:var(--vendora-font-heading, Inter, sans-serif);">Clean Daily Hydration Delivered</h1>
+        <p data-vendora-field="subtitle" style="font-size:16px;line-height:1.6;opacity:0.76;margin:0 0 28px;">Fresh bottled water, B2B office packs, and same-day Baku delivery.</p>
+        <a data-vendora-field="ctaText" href="#products" class="btn">Shop Collection</a>
+      </div>
+    </section>
+
+    <section id="products" data-vendora-section="featured_products" style="padding:56px 0;">
+      <div class="container">
+        <div style="margin-bottom:28px;">
+          <h2 data-vendora-field="heading" style="font-size:24px;margin:0 0 6px;letter-spacing:-0.02em;">Featured Products</h2>
+          <p data-vendora-field="subheading" style="font-size:13px;opacity:0.68;margin:0;">Synced live from your Vendora warehouse balances</p>
+        </div>
+        <div class="grid-prod">
+          {% for p in products %}
+          <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="aspect-ratio:4/3;border-radius:var(--vendora-radius, 14px);background:rgba(0,0,0,0.09);margin-bottom:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                {% if p.images.size > 0 %}
+                  <img src="{{ p.images[0] }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;" />
+                {% else %}
+                  <span style="font-size:11px;opacity:0.55;">{{ p.name | slice: 0, 14 }}</span>
+                {% endif %}
+              </div>
+              <h3 style="font-size:14px;font-weight:600;margin:0 0 4px;">{{ p.name }}</h3>
+              <p style="font-size:12px;opacity:0.65;margin:0 0 12px;">In stock: {{ p.available }}</p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:15px;">{{ p.price }} {{ store.currency }}</strong>
+              <span class="btn" style="padding:7px 14px;font-size:11px;">Add to cart</span>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section data-vendora-section="about" style="padding:52px 0;border-top:1px solid rgba(0,0,0,0.09);">
+      <div class="container" style="max-width:760px;text-align:center;">
+        <h2 data-vendora-field="heading" style="font-size:24px;margin:0 0 10px;">Our Story &amp; Quality Promise</h2>
+        <p data-vendora-field="body" style="font-size:14px;line-height:1.7;opacity:0.75;margin:0;">Every order is packed directly from our multi-location warehouse with strict batch quality checks and transparent B2C &amp; B2B pricing.</p>
+      </div>
+    </section>
+
+    <footer data-vendora-section="footer" style="border-top:1px solid rgba(0,0,0,0.09);padding:28px 0;text-align:center;font-size:12px;opacity:0.65;">
+      <span data-vendora-field="copyright">© 2026 {{ store.name }} · Powered by Vendora Commerce</span>
+    </footer>
+  </div>
+</body>
+</html>

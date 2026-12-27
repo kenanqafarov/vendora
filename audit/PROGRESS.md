@@ -1,0 +1,33 @@
+# Audit & Hardening Progress Checklist (`audit/PROGRESS.md`)
+
+- [x] **Phase 0: Inventory & Baseline**
+  - [x] Route manifest generated in [`audit/routes.json`](file:///c:/Users/User/Desktop/Vendora/audit/routes.json) (19 routes & all sub-view states)
+  - [x] Static compliance scanner built in [`audit/run-scan.ts`](file:///c:/Users/User/Desktop/Vendora/audit/run-scan.ts) and baseline recorded (`150` raw colors, `55` palette classes, `755` arbitrary values, `48` raw primitives)
+- [x] **Phase 1 & 4: Design Token Bridge, `shadcn/ui` Kit & Dark Mode Hardening**
+  - [x] [`packages/tokens/tokens.css`](file:///c:/Users/User/Desktop/Vendora/packages/tokens/tokens.css) upgraded with `color-scheme: light/dark`, inverted dark primary button (`#E3E3E3` fill / `#1A1A1A` text), and WCAG AA dark badge pairs
+  - [x] [`apps/web/src/app/globals.css`](file:///c:/Users/User/Desktop/Vendora/apps/web/src/app/globals.css) mapped to `@theme inline` semantic Tailwind utilities (`bg-sidebar`, `bg-success-subtle`, `text-magic-subtle-foreground`, `.heading-xl..xs`, `.body-lg..xs`)
+  - [x] All `shadcn/ui` primitives in [`apps/web/src/components/ui/`](file:///c:/Users/User/Desktop/Vendora/apps/web/src/components/ui/primitives.tsx) (`Button`, `Badge`, `Card`, `IndexTable`, `Input`, `Textarea`, `Select`, `Checkbox`, `Dialog`, `Popover`, `Tabs`, `Kbd`, `ColorPickerInput`, `RangeSlider`, `FileInput`) refactored to zero arbitrary values
+- [x] **Phase 2 & 3: Page-by-Page Audit & Redesign Loop**
+  - [x] `ErpShell` Frame + Sidebar + Command Palette + Floating Vendora AI Dock (`apps/web/src/components/erp-shell.tsx`)
+  - [x] `/dashboard` — Home Setup Guide, Live KPI Strip, SVG Dual-Line Chart, Activity Feed (`apps/web/src/app/dashboard/page.tsx`)
+  - [x] `/orders` — Orders IndexTable, Drafts, Abandoned Checkouts, Create Order Modal (`apps/web/src/app/orders/page.tsx`)
+  - [x] `/products` — Products IndexTable, 2026 3D Empty State, Collections, Gift Cards, CSV Import/Export (`apps/web/src/app/products/page.tsx`)
+  - [x] `/inventory` — 4-State Multi-Warehouse Balances, Stock Adjustment, Append-Only Ledger (`apps/web/src/app/inventory/page.tsx`)
+  - [x] `/purchasing` — Purchase Orders, ACID Goods Receipt (WAC), Inter-Warehouse Transfers (`apps/web/src/app/purchasing/page.tsx`)
+  - [x] `/customers` — Customers B2C/B2B IndexTable & VendoraQL Segment Query Editor (`apps/web/src/app/customers/page.tsx`)
+  - [x] `/discounts` — Promo Codes & B2B Volume Rules (`apps/web/src/app/discounts/page.tsx`)
+  - [x] `/analytics` — KPI Cards, Sales Breakdown, Cohort Heatmap, 3D WebGL Live View Globe, VendoraQL Explorer (`apps/web/src/app/analytics/page.tsx`)
+  - [x] `/marketing` — UTM Campaigns & Marketing Automations (`apps/web/src/app/marketing/page.tsx`)
+  - [x] `/content` — Metaobjects, Files, Navigation Menus, Blog Posts (`apps/web/src/app/content/page.tsx`)
+  - [x] `/markets` — Cross-Border Markets & MoneyBag Multi-Currency (`apps/web/src/app/markets/page.tsx`)
+  - [x] `/finance` — Operating Revenue, Gross Profit after WMS COGS, Payouts (`apps/web/src/app/finance/page.tsx`)
+  - [x] `/online-store` — 10 Preset Themes, `.vendora.json` Liquid-Style Custom Theme Upload, Rollouts A/B Testing (`apps/web/src/app/online-store/page.tsx`)
+  - [x] `/online-store/editor` — 3-Column Responsive Drag & Drop Visual Theme Editor (`apps/web/src/app/online-store/editor/page.tsx`)
+  - [x] `/pos` — Point of Sale Locations & Staff POS PINs (`apps/web/src/app/pos/page.tsx`)
+  - [x] `/apps` — First-Party ERP Modules & Local Integrations (`apps/web/src/app/apps/page.tsx`)
+  - [x] `/settings` — 13-Section Settings Nav, Contextual Save Bar, Dynamic Brand Theme (`apps/web/src/app/settings/page.tsx`)
+  - [x] `/login`, `/register`, `/s/[slug]` — Auth & Public Storefront (`apps/web/src/app/login/page.tsx`, `apps/web/src/app/register/page.tsx`, `apps/web/src/app/s/[slug]/page.tsx`)
+- [x] **Phase 5: Automated Gates & Deliverables**
+  - [x] Static compliance scan: `0` raw colors, `0` palette classes, `0` arbitrary values, `0` raw HTML primitives, `0` emojis
+  - [x] WCAG 2.2 AA Contrast Report generated in [`audit/contrast-report.html`](file:///c:/Users/User/Desktop/Vendora/audit/contrast-report.html) (`25/25` token pairs passing, minimum ratio `4.6:1`)
+  - [x] Monorepo TypeScript check (`pnpm typecheck`) passing with 0 errors

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>{{ store.name | default: "Aurélia Fine Jewels · Zərgərlik" }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&family=Outfit:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&family=Quicksand:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--vendora-bg,#0B0B0D); color:var(--vendora-text,#F4F4F5); font-family:var(--vendora-font-body,'Inter', sans-serif); -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:1280px; margin:0 auto; padding:0 28px; }
+    .ed-top { background:var(--vendora-primary,#D4AF37); color:#fff; text-align:center; padding:8px; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; }
+    .ed-nav { position:sticky; top:0; z-index:50; background:#0B0B0De8; backdrop-filter:blur(14px); border-bottom:1px solid rgba(128,128,128,0.16); }
+    .ed-nav-in { height:74px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+    .ed-links { display:flex; gap:24px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.8; }
+    .ed-brand { font-family:var(--vendora-font-heading,'Cinzel', serif); font-size:24px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; text-align:center; }
+    .ed-right { display:flex; justify-content:flex-end; align-items:center; gap:14px; }
+    .v-btn-primary { background:var(--vendora-primary,#D4AF37); color:#fff; border:none; padding:12px 26px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600; cursor:pointer; border-radius:var(--vendora-radius,0px); display:inline-flex; align-items:center; gap:8px; }
+    .ed-hero { position:relative; min-height:78vh; display:flex; align-items:flex-end; padding:64px 0; overflow:hidden; }
+    .ed-hero-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.45); }
+    .ed-hero-grad { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.15) 0%, #0B0B0D 98%); }
+    .ed-hero-content { position:relative; z-index:2; max-width:740px; }
+    .ed-kicker { font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--vendora-primary,#D4AF37); font-weight:700; margin-bottom:14px; }
+    .ed-h1 { font-family:var(--vendora-font-heading,'Cinzel', serif); font-size:clamp(40px,6vw,74px); line-height:1.02; font-weight:600; margin-bottom:18px; color:#fff; }
+    .ed-sub { font-size:16px; line-height:1.65; color:rgba(255,255,255,0.82); max-width:540px; margin-bottom:28px; }
+    .ed-sec { padding:76px 0; }
+    .ed-sec-head { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:36px; border-bottom:1px solid rgba(128,128,128,0.16); padding-bottom:18px; }
+    .ed-h2 { font-family:var(--vendora-font-heading,'Cinzel', serif); font-size:34px; font-weight:600; }
+    .cat-bar { display:flex; flex-wrap:wrap; gap:8px; }
+    .cat-pill { padding:7px 16px; border-radius:999px; border:1px solid rgba(128,128,128,0.28); background:transparent; color:inherit; font-size:12px; cursor:pointer; }
+    .cat-pill.active { background:var(--vendora-primary,#D4AF37); color:#fff; border-color:transparent; }
+    .p-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:28px; }
+    .p-card { cursor:pointer; display:flex; flex-direction:column; transition:transform .25s ease; }
+    .p-card:hover { transform:translateY(-4px); }
+    .p-thumb { position:relative; aspect-ratio:3/4; overflow:hidden; border-radius:var(--vendora-radius,0px); background:#151519; margin-bottom:14px; }
+    .p-thumb img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+    .p-card:hover .p-thumb img { transform:scale(1.06); }
+    .p-stock-tag { position:absolute; top:12px; left:12px; background:rgba(0,0,0,0.68); color:#fff; padding:4px 10px; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; }
+    .p-meta { font-size:10px; letter-spacing:0.14em; text-transform:uppercase; opacity:0.55; margin-bottom:4px; }
+    .p-title { font-family:var(--vendora-font-heading,'Cinzel', serif); font-size:19px; margin-bottom:6px; }
+    .p-desc { font-size:13px; opacity:0.68; margin-bottom:12px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .p-foot { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:10px; border-top:1px solid rgba(128,128,128,0.16); }
+    .p-price { font-size:16px; color:var(--vendora-primary,#D4AF37); }
+    .p-add-btn { background:transparent; color:inherit; border:1px solid currentColor; padding:7px 14px; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; border-radius:var(--vendora-radius,0px); }
+    .p-add-btn:hover { background:var(--vendora-primary,#D4AF37); border-color:transparent; color:#fff; }
+    .ed-story { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding:64px 0; border-top:1px solid rgba(128,128,128,0.16); }
+    .ed-story img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--vendora-radius,0px); }
+    .ed-footer { border-top:1px solid rgba(128,128,128,0.16); padding:36px 0; text-align:center; font-size:12px; letter-spacing:0.08em; opacity:0.6; }
+    @media (max-width:860px) { .ed-links { display:none; } .ed-nav-in { grid-template-columns:1fr auto; } .ed-brand { text-align:left; } .ed-story { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div data-vendora-section="announcement" class="ed-top"><span data-vendora-field="text">{{ section.announcement.text | default: "750 Əyar & GIA Brilyant" }}</span></div>
+  <header data-vendora-section="header" class="ed-nav">
+    <div class="wrap ed-nav-in">
+      <nav class="ed-links"><a href="#catalog">Kolleksiya</a><a href="#story">Atelier</a><a href="#footer">Əlaqə</a></nav>
+      <a href="#top" class="ed-brand" data-vendora-field="storeName">{{ store.name | default: "Aurélia Fine Jewels · Zərgərlik" }}</a>
+      <div class="ed-right">
+        <button type="button" class="v-btn-primary" onclick="vOpenCart()">Səbət (<span data-v-cart-count>0</span>)</button>
+      </div>
+    </div>
+  </header>
+  <div id="vendora-sections-root">
+    <section data-vendora-section="hero" class="ed-hero">
+      <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop" alt="Aurélia Fine Jewels · Zərgərlik" class="ed-hero-bg" data-vendora-field="imageUrl" />
+      <div class="ed-hero-grad"></div>
+      <div class="wrap ed-hero-content">
+        <div class="ed-kicker" data-vendora-field="badge">{{ section.hero.badge | default: "750 Əyar & GIA Brilyant" }}</div>
+        <h1 class="ed-h1" data-vendora-field="title">{{ section.hero.title | default: "Nəsildən-Nəslə Qalan Parıltı" }}</h1>
+        <p class="ed-sub" data-vendora-field="subtitle">{{ section.hero.subtitle | default: "Sertifikatlı təbii brilyantlar və əl işi nişan üzükləri." }}</p>
+        <a href="#catalog" class="v-btn-primary" data-vendora-field="ctaText">{{ section.hero.ctaText | default: "Zərgərlik Vitrini" }}</a>
+      </div>
+    </section>
+
+    <section id="catalog" data-vendora-section="featured_products" class="ed-sec">
+      <div class="wrap">
+        <div class="ed-sec-head">
+          <div>
+            <div class="ed-kicker">Jewelry & Luxury</div>
+            <h2 class="ed-h2" data-vendora-field="heading">{{ section.featured_products.heading | default: "Seçilmiş Kolleksiya" }}</h2>
+          </div>
+          
+    <div class="cat-bar">
+      <button type="button" data-v-cat-btn="all" class="cat-pill active" onclick="vFilterCategory('all', this)">Hamısı</button>
+      {% for c in categories %}
+        <button type="button" data-v-cat-btn="{{ c.name | escape }}" class="cat-pill" onclick="vFilterCategory('{{ c.name | escape }}', this)">{{ c.name }}</button>
+      {% endfor %}
+    </div>
+        </div>
+        <div class="p-grid">
+    {% if products.size > 0 %}
+      {% for item in products %}
+        <article
+          data-v-product-card
+          data-v-cat="{{ item.category_name | default: 'All' | escape }}"
+          data-v-title="{{ item.name | escape }}"
+          onclick="vOpenPdpById('{{ item.id }}')"
+          class="p-card p-card-portrait"
+        >
+          <div class="p-thumb">
+            {% if item.images.size > 0 %}
+              <img src="{{ item.images[0] }}" alt="{{ item.name | escape }}" loading="lazy" />
+            {% else %}
+              <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop" alt="{{ item.name | escape }}" loading="lazy" />
+            {% endif %}
+            {% if item.available > 0 %}
+              <span class="p-stock-tag">Stok: {{ item.available }}</span>
+            {% else %}
+              <span class="p-stock-tag out">Bitib</span>
+            {% endif %}
+          </div>
+          <div class="p-body">
+            <div class="p-meta">{{ item.category_name | default: "Jewelry & Luxury" }}</div>
+            <h3 class="p-title">{{ item.name }}</h3>
+            <p class="p-desc">{{ item.description | default: "Anbardan birbaşa real-time stok zəmanəti ilə." }}</p>
+            <div class="p-foot">
+              <strong class="p-price">{{ item.price }} {{ store.currency | default: "AZN" }}</strong>
+              <button type="button" class="p-add-btn" onclick="vQuickAdd('{{ item.id }}', event)">Səbətə at</button>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    {% else %}
+      <div style="grid-column:1/-1;text-align:center;padding:48px 20px;border:1px dashed rgba(128,128,128,0.3);border-radius:16px;opacity:0.75;">
+        Hazırda bu mağazada dərc olunmuş məhsul yoxdur. Admin → Products bölməsindən əlavə etdikləriniz avtomatik bura düşəcək.
+      </div>
+    {% endif %}</div>
+      </div>
+    </section>
+
+    <section id="story" data-vendora-section="promo" class="wrap ed-story">
+      <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1200&auto=format&fit=crop" alt="Fərdi Nişan Üzüyü Dizaynı" />
+      <div>
+        <div class="ed-kicker">Exclusivity</div>
+        <h2 class="ed-h2" style="margin-bottom:14px;" data-vendora-field="title">{{ section.promo.title | default: "Fərdi Nişan Üzüyü Dizaynı" }}</h2>
+        <p style="opacity:0.75;line-height:1.7;margin-bottom:24px;" data-vendora-field="desc">{{ section.promo.desc | default: "Usta zərgərimizlə öz unikal modelinizi yaradın." }}</p>
+        <a href="#catalog" class="v-btn-primary" data-vendora-field="cta">{{ section.promo.cta | default: "Konsultasiya Al" }}</a>
+      </div>
+    </section>
+  </div>
+  <footer id="footer" data-vendora-section="footer" class="ed-footer">
+    © {{ "now" | date: "%Y" }} {{ store.name | default: "Aurélia Fine Jewels · Zərgərlik" }} · Powered by Vendora
+  </footer>
+  
+  <!-- Interactive Slide-Over Cart & Real ERP Checkout Drawer -->
+  <div id="v-cart-overlay" class="v-overlay" onclick="vCloseCart()"></div>
+  <aside id="v-cart-drawer" class="v-drawer" aria-label="Shopping Cart">
+    <div class="v-drawer-head">
+      <div>
+        <h3 style="font-size:17px;font-weight:700;margin:0;">Səbətiniz</h3>
+        <span id="v-cart-sub" style="font-size:12px;opacity:0.65;">Real-time anbar stoku</span>
+      </div>
+      <button type="button" class="v-icon-btn" onclick="vCloseCart()" aria-label="Close">✕</button>
+    </div>
+
+    <div id="v-cart-body" class="v-drawer-body"></div>
+
+    <div id="v-cart-foot" class="v-drawer-foot">
+      <div class="v-total-row">
+        <span>Cəmi məbləğ</span>
+        <strong id="v-cart-total" style="color:var(--vendora-primary,#D4AF37);">0.00 AZN</strong>
+      </div>
+      <form id="v-checkout-form" onsubmit="vSubmitOrder(event)" class="v-checkout-form">
+        <input id="v-co-name" type="text" required placeholder="Ad və Soyad *" class="v-input" />
+        <input id="v-co-phone" type="tel" required placeholder="Telefon (+99450...) *" class="v-input" />
+        <input id="v-co-addr" type="text" placeholder="Çatdırılma ünvanı" class="v-input" />
+        <select id="v-co-pay" class="v-input">
+          <option value="cash">Nağd ödəniş (Qapıda)</option>
+          <option value="card">Kartla ödəniş</option>
+        </select>
+        <div id="v-co-err" style="display:none;color:#ef4444;font-size:12px;font-weight:500;"></div>
+        <button id="v-co-submit" type="submit" class="v-btn-primary" style="width:100%;justify-content:center;">
+          Sifarişi Təsdiqlə
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Interactive Product Detail Modal (PDP) -->
+  <div id="v-pdp-overlay" class="v-modal-overlay" onclick="vClosePdp(event)">
+    <div class="v-modal" onclick="event.stopPropagation()">
+      <button type="button" class="v-icon-btn v-modal-close" onclick="vClosePdp()">✕</button>
+      <div class="v-pdp-grid">
+        <div>
+          <div class="v-pdp-main-img"><img id="v-pdp-img" src="" alt="" /></div>
+          <div id="v-pdp-thumbs" class="v-pdp-thumbs"></div>
+        </div>
+        <div class="v-pdp-info">
+          <span id="v-pdp-cat" class="v-pdp-cat"></span>
+          <h2 id="v-pdp-title" class="v-pdp-title"></h2>
+          <div class="v-pdp-price-row">
+            <strong id="v-pdp-price" class="v-pdp-price"></strong>
+            <span id="v-pdp-stock" class="v-pdp-stock"></span>
+          </div>
+          <div id="v-pdp-variants" class="v-pdp-variants"></div>
+          <p id="v-pdp-desc" class="v-pdp-desc"></p>
+          <div class="v-pdp-buy-row">
+            <div class="v-qty-box">
+              <button type="button" onclick="vPdpQty(-1)">−</button>
+              <span id="v-pdp-qty">1</span>
+              <button type="button" onclick="vPdpQty(1)">+</button>
+            </div>
+            <button id="v-pdp-add" type="button" class="v-btn-primary" style="flex:1;justify-content:center;" onclick="vAddFromPdp()">
+              Səbətə Əlavə Et
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="v-toast" class="v-toast"></div>
+
+  <style>
+    .v-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); backdrop-filter:blur(4px); z-index:9990; display:none; }
+    .v-overlay.open { display:block; }
+    .v-drawer { position:fixed; top:0; right:0; bottom:0; width:100%; max-width:420px; background:#0B0B0D; color:#F4F4F5; z-index:9995; display:flex; flex-direction:column; transform:translateX(100%); transition:transform .28s cubic-bezier(.16,1,.3,1); border-left:1px solid rgba(128,128,128,0.2); box-shadow:-12px 0 40px rgba(0,0,0,0.3); }
+    .v-drawer.open { transform:translateX(0); }
+    .v-drawer-head { padding:18px 22px; border-bottom:1px solid rgba(128,128,128,0.16); display:flex; align-items:center; justify-content:space-between; }
+    .v-drawer-body { flex:1; overflow-y:auto; padding:18px 22px; display:flex; flex-direction:column; gap:14px; }
+    .v-drawer-foot { padding:18px 22px; border-top:1px solid rgba(128,128,128,0.16); background:rgba(128,128,128,0.04); }
+    .v-icon-btn { width:32px; height:32px; border-radius:999px; border:1px solid rgba(128,128,128,0.25); background:transparent; color:inherit; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:14px; }
+    .v-total-row { display:flex; justify-content:space-between; align-items:center; font-size:15px; margin-bottom:14px; }
+    .v-checkout-form { display:flex; flex-direction:column; gap:8px; }
+    .v-input { width:100%; height:38px; padding:0 12px; border-radius:var(--vendora-radius,0px); border:1px solid rgba(128,128,128,0.28); background:#151519; color:#F4F4F5; font-size:13px; font-family:inherit; outline:none; }
+    .v-input:focus { border-color:var(--vendora-primary,#D4AF37); }
+    .v-cart-row { display:flex; gap:12px; align-items:center; padding-bottom:12px; border-bottom:1px solid rgba(128,128,128,0.12); }
+    .v-cart-row img { width:56px; height:56px; object-fit:cover; border-radius:var(--vendora-radius,0px); flex-shrink:0; }
+    .v-qty-box { display:inline-flex; align-items:center; border:1px solid rgba(128,128,128,0.28); border-radius:var(--vendora-radius,0px); overflow:hidden; }
+    .v-qty-box button { width:30px; height:32px; background:transparent; border:none; color:inherit; cursor:pointer; font-size:15px; font-weight:600; }
+    .v-qty-box span { min-width:28px; text-align:center; font-size:13px; font-weight:600; }
+    .v-modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.62); backdrop-filter:blur(6px); z-index:9996; display:none; align-items:center; justify-content:center; padding:20px; }
+    .v-modal-overlay.open { display:flex; }
+    .v-modal { position:relative; width:100%; max-width:860px; max-height:90vh; overflow-y:auto; background:#0B0B0D; color:#F4F4F5; border-radius:calc(var(--vendora-radius,0px) + 4px); border:1px solid rgba(128,128,128,0.22); box-shadow:0 28px 70px rgba(0,0,0,0.45); padding:32px; }
+    .v-modal-close { position:absolute; top:16px; right:16px; }
+    .v-pdp-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; }
+    .v-pdp-main-img { aspect-ratio:1/1; border-radius:var(--vendora-radius,0px); overflow:hidden; background:rgba(128,128,128,0.08); }
+    .v-pdp-main-img img { width:100%; height:100%; object-fit:cover; }
+    .v-pdp-thumbs { display:flex; gap:8px; margin-top:10px; overflow-x:auto; }
+    .v-pdp-thumbs img { width:56px; height:56px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid transparent; opacity:0.7; }
+    .v-pdp-thumbs img.active { border-color:var(--vendora-primary,#D4AF37); opacity:1; }
+    .v-pdp-cat { font-size:11px; text-transform:uppercase; letter-spacing:0.08em; opacity:0.6; font-weight:700; }
+    .v-pdp-title { font-family:var(--vendora-font-heading,'Cinzel', serif); font-size:28px; margin:6px 0 12px; line-height:1.15; }
+    .v-pdp-price-row { display:flex; align-items:baseline; gap:12px; margin-bottom:16px; }
+    .v-pdp-price { font-size:24px; color:var(--vendora-primary,#D4AF37); }
+    .v-pdp-stock { font-size:12px; opacity:0.7; }
+    .v-pdp-variants { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .v-var-pill { padding:6px 12px; font-size:12px; font-weight:600; border-radius:999px; border:1px solid rgba(128,128,128,0.3); background:transparent; color:inherit; cursor:pointer; }
+    .v-var-pill.active { background:var(--vendora-primary,#D4AF37); color:#fff; border-color:transparent; }
+    .v-pdp-desc { font-size:14px; line-height:1.65; opacity:0.8; margin-bottom:22px; white-space:pre-line; }
+    .v-pdp-buy-row { display:flex; gap:12px; align-items:center; }
+    .v-toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:#111827; color:#fff; padding:10px 18px; border-radius:999px; font-size:13px; font-weight:600; opacity:0; pointer-events:none; transition:all .22s ease; z-index:10010; box-shadow:0 12px 30px rgba(0,0,0,0.3); }
+    .v-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+    .v-order-ok { padding:24px 16px; text-align:center; border:1px solid rgba(16,185,129,0.35); background:rgba(16,185,129,0.08); border-radius:12px; }
+    @media (max-width:768px) { .v-pdp-grid { grid-template-columns:1fr; } .v-modal { padding:20px; } }
+  </style>
+
+  <script>
+  (function(){
+    var FALLBACK_IMG = "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop";
+    var STORE_DATA = window.__VENDORA_STORE__ || { store:{ slug:"", currency:"AZN", name:"" }, apiBaseUrl:"http://localhost:4000/api/v1", products:[], categories:[] };
+    var CURRENCY = (STORE_DATA.store && STORE_DATA.store.currency) || "AZN";
+    var CART = [];
+    var ACTIVE_CAT = "all";
+    var SEARCH_Q = "";
+    var PDP_PROD = null;
+    var PDP_VAR = null;
+    var PDP_QTY = 1;
+
+    function showToast(msg) {
+      var el = document.getElementById("v-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__vToastT);
+      window.__vToastT = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+    }
+
+    function getProducts() {
+      return Array.isArray(STORE_DATA.products) ? STORE_DATA.products : [];
+    }
+
+    window.vFilterCategory = function(catName, btnEl) {
+      ACTIVE_CAT = catName || "all";
+      document.querySelectorAll("[data-v-cat-btn]").forEach(function(b){
+        b.classList.toggle("active", b.getAttribute("data-v-cat-btn") === ACTIVE_CAT);
+      });
+      applyFilters();
+    };
+
+    window.vSearchProducts = function(val) {
+      SEARCH_Q = String(val || "").toLowerCase().trim();
+      applyFilters();
+    };
+
+    function applyFilters() {
+      document.querySelectorAll("[data-v-product-card]").forEach(function(card){
+        var cat = (card.getAttribute("data-v-cat") || "").toLowerCase();
+        var title = (card.getAttribute("data-v-title") || "").toLowerCase();
+        var okCat = ACTIVE_CAT === "all" || cat === ACTIVE_CAT.toLowerCase();
+        var okSearch = !SEARCH_Q || title.indexOf(SEARCH_Q) !== -1 || cat.indexOf(SEARCH_Q) !== -1;
+        card.style.display = (okCat && okSearch) ? "" : "none";
+      });
+    }
+
+    window.vOpenPdpById = function(prodId) {
+      var prod = getProducts().find(function(p){ return String(p.id) === String(prodId); });
+      if (!prod) return;
+      PDP_PROD = prod;
+      var vars = Array.isArray(prod.variants) && prod.variants.length ? prod.variants : [{
+        id: prod.variant_id || prod.id,
+        name: "Standart",
+        price: Number(prod.price || 0),
+        available: Number(prod.available || 0)
+      }];
+      PDP_VAR = vars[0];
+      PDP_QTY = 1;
+      renderPdp();
+      document.getElementById("v-pdp-overlay").classList.add("open");
+    };
+
+    function renderPdp() {
+      if (!PDP_PROD || !PDP_VAR) return;
+      var imgs = (Array.isArray(PDP_PROD.images) && PDP_PROD.images.length) ? PDP_PROD.images : [FALLBACK_IMG];
+      document.getElementById("v-pdp-img").src = imgs[0];
+      var thumbs = document.getElementById("v-pdp-thumbs");
+      thumbs.innerHTML = "";
+      if (imgs.length > 1) {
+        imgs.forEach(function(url, idx){
+          var im = document.createElement("img");
+          im.src = url;
+          if (idx === 0) im.className = "active";
+          im.onclick = function(){
+            document.getElementById("v-pdp-img").src = url;
+            thumbs.querySelectorAll("img").forEach(function(x){ x.classList.remove("active"); });
+            im.classList.add("active");
+          };
+          thumbs.appendChild(im);
+        });
+      }
+      document.getElementById("v-pdp-cat").textContent = PDP_PROD.category_name || (STORE_DATA.store && STORE_DATA.store.name) || "";
+      document.getElementById("v-pdp-title").textContent = PDP_PROD.name;
+      document.getElementById("v-pdp-price").textContent = Number(PDP_VAR.price).toFixed(2) + " " + CURRENCY;
+      document.getElementById("v-pdp-stock").textContent = PDP_VAR.available > 0 ? ("Anbarda: " + PDP_VAR.available) : "Stokda yoxdur";
+      document.getElementById("v-pdp-desc").textContent = PDP_PROD.description || "Orijinal məhsul, anbardan birbaşa çatdırılma və zəmanət.";
+      document.getElementById("v-pdp-qty").textContent = String(PDP_QTY);
+
+      var varBox = document.getElementById("v-pdp-variants");
+      varBox.innerHTML = "";
+      var vars = Array.isArray(PDP_PROD.variants) ? PDP_PROD.variants : [];
+      if (vars.length > 1) {
+        vars.forEach(function(v){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "v-var-pill" + (v.id === PDP_VAR.id ? " active" : "");
+          b.textContent = v.name + " · " + Number(v.price).toFixed(2) + " " + CURRENCY;
+          b.onclick = function(){ PDP_VAR = v; renderPdp(); };
+          varBox.appendChild(b);
+        });
+      }
+      var addBtn = document.getElementById("v-pdp-add");
+      addBtn.disabled = PDP_VAR.available <= 0;
+      addBtn.textContent = PDP_VAR.available > 0 ? "Səbətə Əlavə Et" : "Stok Bitib";
+    }
+
+    window.vClosePdp = function(e) {
+      if (e && e.target && e.target.id !== "v-pdp-overlay") return;
+      document.getElementById("v-pdp-overlay").classList.remove("open");
+    };
+
+    window.vPdpQty = function(d) {
+      var maxA = PDP_VAR && PDP_VAR.available > 0 ? PDP_VAR.available : 99;
+      PDP_QTY = Math.min(maxA, Math.max(1, PDP_QTY + d));
+      document.getElementById("v-pdp-qty").textContent = String(PDP_QTY);
+    };
+
+    window.vAddFromPdp = function() {
+      if (!PDP_PROD || !PDP_VAR) return;
+      var img = (Array.isArray(PDP_PROD.images) && PDP_PROD.images[0]) || FALLBACK_IMG;
+      addItemToCart({
+        variantId: PDP_VAR.id,
+        name: PDP_PROD.name,
+        variantName: PDP_VAR.name || "Standart",
+        price: Number(PDP_VAR.price || 0),
+        image: img,
+        maxAvail: Math.max(1, Number(PDP_VAR.available || 99))
+      }, PDP_QTY);
+      document.getElementById("v-pdp-overlay").classList.remove("open");
+    };
+
+    window.vQuickAdd = function(prodId, ev) {
+      if (ev) ev.stopPropagation();
+      var prod = getProducts().find(function(p){ return String(p.id) === String(prodId); });
+      if (!prod) return;
+      var v = (Array.isArray(prod.variants) && prod.variants[0]) || { id: prod.variant_id || prod.id, name:"Standart", price: prod.price, available: prod.available };
+      if (v.available <= 0) { showToast("Bu məhsul stokda yoxdur"); return; }
+      var img = (Array.isArray(prod.images) && prod.images[0]) || FALLBACK_IMG;
+      addItemToCart({
+        variantId: v.id,
+        name: prod.name,
+        variantName: v.name || "Standart",
+        price: Number(v.price || 0),
+        image: img,
+        maxAvail: Math.max(1, Number(v.available || 99))
+      }, 1);
+    };
+
+    function addItemToCart(item, qty) {
+      var ex = CART.find(function(c){ return c.variantId === item.variantId; });
+      if (ex) {
+        ex.qty = Math.min(item.maxAvail, ex.qty + qty);
+      } else {
+        CART.push({ variantId: item.variantId, name: item.name, variantName: item.variantName, price: item.price, image: item.image, qty: qty, maxAvail: item.maxAvail });
+      }
+      renderCart();
+      window.vOpenCart();
+      showToast(item.name + " səbətə əlavə edildi");
+    }
+
+    function renderCart() {
+      var body = document.getElementById("v-cart-body");
+      var foot = document.getElementById("v-cart-foot");
+      var badgeEls = document.querySelectorAll("[data-v-cart-count]");
+      var count = 0, total = 0;
+      CART.forEach(function(i){ count += i.qty; total += i.price * i.qty; });
+      badgeEls.forEach(function(b){ b.textContent = String(count); });
+      document.getElementById("v-cart-total").textContent = total.toFixed(2) + " " + CURRENCY;
+
+      if (!CART.length) {
+        body.innerHTML = '<div style="text-align:center;padding:48px 16px;opacity:0.6;font-size:14px;">Səbətiniz boşdur. Kataloqdan məhsul əlavə edin.</div>';
+        foot.style.display = "none";
+        return;
+      }
+      foot.style.display = "";
+      body.innerHTML = "";
+      CART.forEach(function(item, idx){
+        var row = document.createElement("div");
+        row.className = "v-cart-row";
+        row.innerHTML =
+          '<img src="' + item.image + '" alt="" />' +
+          '<div style="flex:1;min-width:0;">' +
+            '<div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + item.name + '</div>' +
+            '<div style="font-size:11px;opacity:0.65;">' + item.variantName + ' · ' + item.price.toFixed(2) + ' ' + CURRENCY + '</div>' +
+            '<div style="display:flex;align-items:center;gap:10px;margin-top:6px;">' +
+              '<div class="v-qty-box">' +
+                '<button type="button" onclick="vCartDelta(' + idx + ',-1)">−</button>' +
+                '<span>' + item.qty + '</span>' +
+                '<button type="button" onclick="vCartDelta(' + idx + ',1)">+</button>' +
+              '</div>' +
+              '<button type="button" onclick="vCartRemove(' + idx + ')" style="background:none;border:none;color:#ef4444;font-size:11px;cursor:pointer;">Sil</button>' +
+            '</div>' +
+          '</div>' +
+          '<strong style="font-size:13px;">' + (item.price * item.qty).toFixed(2) + ' ' + CURRENCY + '</strong>';
+        body.appendChild(row);
+      });
+    }
+
+    window.vCartDelta = function(idx, delta) {
+      if (!CART[idx]) return;
+      CART[idx].qty = Math.min(CART[idx].maxAvail, CART[idx].qty + delta);
+      if (CART[idx].qty <= 0) CART.splice(idx, 1);
+      renderCart();
+    };
+    window.vCartRemove = function(idx) { CART.splice(idx, 1); renderCart(); };
+    window.vOpenCart = function() {
+      renderCart();
+      document.getElementById("v-cart-overlay").classList.add("open");
+      document.getElementById("v-cart-drawer").classList.add("open");
+    };
+    window.vCloseCart = function() {
+      document.getElementById("v-cart-overlay").classList.remove("open");
+      document.getElementById("v-cart-drawer").classList.remove("open");
+    };
+
+    // REAL ACID CHECKOUT -> POST /api/v1/storefront/:slug/orders -> lands in Admin /orders!
+    window.vSubmitOrder = async function(e) {
+      e.preventDefault();
+      if (!CART.length) return;
+      var slug = STORE_DATA.store && STORE_DATA.store.slug;
+      var errEl = document.getElementById("v-co-err");
+      var btn = document.getElementById("v-co-submit");
+      errEl.style.display = "none";
+
+      if (!slug) {
+        errEl.textContent = "Mağaza slug tapılmadı.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      var fullName = document.getElementById("v-co-name").value.trim();
+      var phone = document.getElementById("v-co-phone").value.trim();
+      var address = document.getElementById("v-co-addr").value.trim();
+      var paymentMethod = document.getElementById("v-co-pay").value;
+
+      btn.disabled = true;
+      btn.textContent = "Sifariş göndərilir...";
+      try {
+        var res = await fetch(STORE_DATA.apiBaseUrl + "/storefront/" + encodeURIComponent(slug) + "/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            paymentMethod: paymentMethod,
+            customerSnapshot: { fullName: fullName, phone: phone, address: address || null },
+            items: CART.map(function(i){ return { variantId: i.variantId, quantity: i.qty }; })
+          })
+        });
+        var json = await res.json();
+        if (!res.ok) {
+          throw new Error((json && json.error && json.error.message) || "Sifariş yaradıla bilmədi");
+        }
+        var d = json.data || {};
+        CART = [];
+        document.getElementById("v-checkout-form").reset();
+        var body = document.getElementById("v-cart-body");
+        document.getElementById("v-cart-foot").style.display = "none";
+        document.querySelectorAll("[data-v-cart-count]").forEach(function(b){ b.textContent = "0"; });
+        body.innerHTML =
+          '<div class="v-order-ok">' +
+            '<div style="font-size:28px;margin-bottom:8px;">✓</div>' +
+            '<h4 style="font-size:17px;font-weight:700;margin:0 0 6px;">Sifarişiniz təsdiqləndi</h4>' +
+            '<p style="font-size:13px;opacity:0.85;margin:0 0 8px;">Sifariş №: <strong>' + (d.orderNumber || "") + '</strong></p>' +
+            '<p style="font-size:14px;font-weight:700;margin:0 0 14px;">Məbləğ: ' + Number(d.totalAmount || 0).toFixed(2) + ' ' + (d.currency || CURRENCY) + '</p>' +
+            '<p style="font-size:12px;opacity:0.7;margin:0;">Sifariş dərhal Vendora Admin → Orders bölməsinə düşdü.</p>' +
+          '</div>';
+        showToast("Sifariş qeydə alındı: " + (d.orderNumber || ""));
+      } catch (err) {
+        errEl.textContent = err && err.message ? err.message : "Xəta baş verdi";
+        errEl.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sifarişi Təsdiqlə";
+      }
+    };
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+[
+  {
+    "path": "/dashboard",
+    "example": "/dashboard",
+    "module": "Home",
+    "type": "dashboard",
+    "states": ["default", "loading", "empty", "comparison-chart", "pulse-insights", "setup-guide"]
+  },
+  {
+    "path": "/orders",
+    "example": "/orders",
+    "module": "Orders",
+    "type": "list-and-detail",
+    "states": ["default", "unfulfilled", "unpaid", "drafts", "shipping_labels", "abandoned", "detail-modal", "create-modal", "bulk-selected"]
+  },
+  {
+    "path": "/products",
+    "example": "/products",
+    "module": "Products",
+    "type": "list",
+    "states": ["default", "active", "draft", "collections", "gift_cards", "create-modal", "csv-import-modal"]
+  },
+  {
+    "path": "/inventory",
+    "example": "/inventory",
+    "module": "Inventory",
+    "type": "wms",
+    "states": ["balances", "ledger", "transfers", "warehouses", "adjust-modal", "transfer-modal", "location-modal"]
+  },
+  {
+    "path": "/purchasing",
+    "example": "/purchasing",
+    "module": "PurchaseOrders",
+    "type": "list-and-receive",
+    "states": ["default", "create-po-modal", "create-supplier-modal", "receive-goods-modal"]
+  },
+  {
+    "path": "/customers",
+    "example": "/customers",
+    "module": "Customers",
+    "type": "list",
+    "states": ["default", "b2c", "b2b", "segments-query-editor", "companies", "create-modal"]
+  },
+  {
+    "path": "/discounts",
+    "example": "/discounts",
+    "module": "Discounts",
+    "type": "list",
+    "states": ["default", "active", "expired", "create-modal"]
+  },
+  {
+    "path": "/analytics",
+    "example": "/analytics",
+    "module": "Analytics",
+    "type": "analytics",
+    "states": ["overview", "reports-vendoraql", "live-view-3d-globe"]
+  },
+  {
+    "path": "/marketing",
+    "example": "/marketing",
+    "module": "Marketing",
+    "type": "list",
+    "states": ["overview", "campaigns", "attribution", "automations"]
+  },
+  {
+    "path": "/content",
+    "example": "/content",
+    "module": "Content",
+    "type": "list",
+    "states": ["metaobjects", "files", "menus", "blogs"]
+  },
+  {
+    "path": "/markets",
+    "example": "/markets",
+    "module": "Markets",
+    "type": "list",
+    "states": ["default", "active-markets"]
+  },
+  {
+    "path": "/finance",
+    "example": "/finance",
+    "module": "Finance",
+    "type": "list",
+    "states": ["overview", "payouts", "bills"]
+  },
+  {
+    "path": "/online-store",
+    "example": "/online-store",
+    "module": "OnlineStore",
+    "type": "themes-and-rollouts",
+    "states": ["themes-10-gallery", "custom-theme-upload-modal", "rollouts-ab-testing"]
+  },
+  {
+    "path": "/online-store/editor",
+    "example": "/online-store/editor",
+    "module": "OnlineStoreEditor",
+    "type": "visual-editor",
+    "states": ["desktop", "tablet", "mobile", "section-inspector", "theme-settings", "add-section-modal"]
+  },
+  {
+    "path": "/pos",
+    "example": "/pos",
+    "module": "POS",
+    "type": "overview",
+    "states": ["default", "locations", "staff-pins"]
+  },
+  {
+    "path": "/apps",
+    "example": "/apps",
+    "module": "Apps",
+    "type": "grid",
+    "states": ["installed", "app-store"]
+  },
+  {
+    "path": "/settings",
+    "example": "/settings",
+    "module": "Settings",
+    "type": "13-sections",
+    "states": ["general", "dirty-save-bar", "users", "payments", "shipping", "domains", "activity"]
+  },
+  {
+    "path": "/login",
+    "example": "/login",
+    "module": "Auth",
+    "type": "form",
+    "states": ["default", "loading", "error"]
+  },
+  {
+    "path": "/register",
+    "example": "/register",
+    "module": "Auth",
+    "type": "form",
+    "states": ["default", "loading", "error"]
+  }
+]

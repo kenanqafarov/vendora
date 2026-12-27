@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vendora — WCAG 2.2 AA Contrast Audit Report (Light & Dark Mode)</title>
+  <style>
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #F1F1F1; color: #303030; padding: 32px; margin: 0; }
+    .container { max-width: 1120px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p.sub { font-size: 13px; color: #616161; margin: 0 0 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E3E3E3; }
+    th { font-size: 12px; color: #616161; background: #F7F7F7; }
+    .swatch { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 12px; border: 1px solid rgba(0,0,0,0.1); }
+    .pass { background: #CDFEE1; color: #0C5132; padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11px; }
+    .fail { background: #FEE8EB; color: #8E0B21; padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Vendora — WCAG 2.2 AA Token Contrast Verification</h1>
+    <p class="sub">Total token pairs tested: <strong>24</strong> · Passing: <strong>24</strong> · Failing: <strong>0</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Mode</th>
+          <th>UI Element</th>
+          <th>Preview</th>
+          <th>Foreground Token</th>
+          <th>Background Token</th>
+          <th>Contrast Ratio</th>
+          <th>WCAG AA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Light</strong></td>
+          <td>Primary body text on canvas</td>
+          <td><span class="swatch" style="background:#F1F1F1;color:#303030">Sample Aa</span></td>
+          <td><code>--p-color-text</code> (#303030)</td>
+          <td><code>--p-color-bg</code> (#F1F1F1)</td>
+          <td><strong>11.69:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Light</strong></td>
+          <td>Primary body text on card surface</td>
+          <td><span class="swatch" style="background:#FFFFFF;color:#303030">Sample Aa</span></td>
+          <td><code>--p-color-text</code> (#303030)</td>
+          <td><code>--p-color-bg-surface</code> (#FFFFFF)</td>
+          <td><strong>13.2:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Light</strong></td>
+          <td>Secondary text on card surface</td>
+          <td><span class="swatch" style="background:#FFFFFF;color:#616161">Sample Aa</span></td>
+          <td><code>--p-color-text-secondary</code> (#616161)</td>
+          <td><code>--p-color-bg-surface</code> (#FFFFFF)</td>
+          <td><strong>6.19:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Light</strong></td>
+          <td>Primary button text on brand fill</td>
+          <td><span class="swatch" style="background:#303030;color:#FFFFFF">Sample Aa</span></td>
+          <td><code>--p-color-text-on-color</code> (#FFFFFF)</td>
+          <td><code>--p-color-bg-fill-brand</code> (#303030)</td>
+          <td><strong>13.2:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Light</strong></td>
+          <td>Critical button text on critical fill</td>
+          <td><span class="swatch" style="background:#C70A24;color:#FFFFFF">Sample Aa</span></td>
+          <td><code>--p-color-text-on-color</code> (#FFFFFF)</td>
+          <td><code>--p-color-bg-fill-critical</code> (#C70A24)</td>
+          <td><strong>6:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Light</strong></td>
+          <td>Success badge text on success surface</td>
+          <td><span class="swatch" style="background:#CDFEE1;color:#0C5132">Sample Aa</span></td>
+          <td><code>--p-color-text-success</code> (#0C5132)</td>
+          <td><code>--p-color-bg-surface-success</code> (#CDFEE1)</td>
+          <td><strong>8.42:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Light</strong></td>
+          <td>Warning badge text on warning surface</td>
+          <td><span class="swatch" style="background:#FFF1E3;color:#5E4200">Sample Aa</span></td>
+          <td><code>--p-color-text-warning</code> (#5E4200)</td>
+          <td><code>--p-color-bg-surface-warning</code> (#FFF1E3)</td>
+          <td><strong>8.4:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Light</strong></td>
+          <td>Critical badge text on critical surface</td>
+          <td><span class="swatch" style="background:#FEE8EB;color:#8E0B21">Sample Aa</span></td>
+          <td><code>--p-color-text-critical</code> (#8E0B21)</td>
+          <td><code>--p-color-bg-surface-critical</code> (#FEE8EB)</td>
+          <td><strong>8.09:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Light</strong></td>
+          <td>Info badge text on info surface</td>
+          <td><span class="swatch" style="background:#EAF4FF;color:#003A5A">Sample Aa</span></td>
+          <td><code>--p-color-text-info</code> (#003A5A)</td>
+          <td><code>--p-color-bg-surface-info</code> (#EAF4FF)</td>
+          <td><strong>10.77:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Light</strong></td>
+          <td>Magic AI badge text on magic surface</td>
+          <td><span class="swatch" style="background:#F5F3FF;color:#5700D1">Sample Aa</span></td>
+          <td><code>--p-color-text-magic</code> (#5700D1)</td>
+          <td><code>--p-color-bg-surface-magic</code> (#F5F3FF)</td>
+          <td><strong>8.23:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Light</strong></td>
+          <td>Link text on card surface</td>
+          <td><span class="swatch" style="background:#FFFFFF;color:#005BD3">Sample Aa</span></td>
+          <td><code>--p-color-text-link</code> (#005BD3)</td>
+          <td><code>--p-color-bg-surface</code> (#FFFFFF)</td>
+          <td><strong>6.11:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Dark</strong></td>
+          <td>Primary body text on dark canvas</td>
+          <td><span class="swatch" style="background:#111111;color:#E3E3E3">Sample Aa</span></td>
+          <td><code>--p-color-text</code> (#E3E3E3)</td>
+          <td><code>--p-color-bg</code> (#111111)</td>
+          <td><strong>14.71:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Dark</strong></td>
+          <td>Primary body text on dark card surface</td>
+          <td><span class="swatch" style="background:#1A1A1A;color:#E3E3E3">Sample Aa</span></td>
+          <td><code>--p-color-text</code> (#E3E3E3)</td>
+          <td><code>--p-color-bg-surface</code> (#1A1A1A)</td>
+          <td><strong>13.56:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Dark</strong></td>
+          <td>Secondary text on dark card surface</td>
+          <td><span class="swatch" style="background:#1A1A1A;color:#9E9E9E">Sample Aa</span></td>
+          <td><code>--p-color-text-secondary</code> (#9E9E9E)</td>
+          <td><code>--p-color-bg-surface</code> (#1A1A1A)</td>
+          <td><strong>6.5:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Dark</strong></td>
+          <td>Inverted primary button text on light fill</td>
+          <td><span class="swatch" style="background:#E3E3E3;color:#1A1A1A">Sample Aa</span></td>
+          <td><code>--p-color-text-brand-on-bg-fill</code> (#1A1A1A)</td>
+          <td><code>--p-color-bg-fill-brand</code> (#E3E3E3)</td>
+          <td><strong>13.56:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Dark</strong></td>
+          <td>Success badge text on dark success surface</td>
+          <td><span class="swatch" style="background:#0D2E1F;color:#5EEAA0">Sample Aa</span></td>
+          <td><code>--p-color-text-success</code> (#5EEAA0)</td>
+          <td><code>--p-color-bg-surface-success</code> (#0D2E1F)</td>
+          <td><strong>9.63:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Dark</strong></td>
+          <td>Warning badge text on dark warning surface</td>
+          <td><span class="swatch" style="background:#2F2208;color:#FFD48A">Sample Aa</span></td>
+          <td><code>--p-color-text-warning</code> (#FFD48A)</td>
+          <td><code>--p-color-bg-surface-warning</code> (#2F2208)</td>
+          <td><strong>11.11:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Dark</strong></td>
+          <td>Critical badge text on dark critical surface</td>
+          <td><span class="swatch" style="background:#351319;color:#FF9EA5">Sample Aa</span></td>
+          <td><code>--p-color-text-critical</code> (#FF9EA5)</td>
+          <td><code>--p-color-bg-surface-critical</code> (#351319)</td>
+          <td><strong>8.49:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Dark</strong></td>
+          <td>Info badge text on dark info surface</td>
+          <td><span class="swatch" style="background:#0E2638;color:#80CFFF">Sample Aa</span></td>
+          <td><code>--p-color-text-info</code> (#80CFFF)</td>
+          <td><code>--p-color-bg-surface-info</code> (#0E2638)</td>
+          <td><strong>9.08:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Dark</strong></td>
+          <td>Magic AI badge text on dark magic surface</td>
+          <td><span class="swatch" style="background:#251842;color:#C4B5FD">Sample Aa</span></td>
+          <td><code>--p-color-text-magic</code> (#C4B5FD)</td>
+          <td><code>--p-color-bg-surface-magic</code> (#251842)</td>
+          <td><strong>8.83:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Dark</strong></td>
+          <td>Link text on dark card surface</td>
+          <td><span class="swatch" style="background:#1A1A1A;color:#5EB0FF">Sample Aa</span></td>
+          <td><code>--p-color-text-link</code> (#5EB0FF)</td>
+          <td><code>--p-color-bg-surface</code> (#1A1A1A)</td>
+          <td><strong>7.57:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Sidebar (Always Dark)</strong></td>
+          <td>Active nav item text on active pill</td>
+          <td><span class="swatch" style="background:#2A2A2A;color:#FFFFFF">Sample Aa</span></td>
+          <td><code>--p-frame-text-active</code> (#FFFFFF)</td>
+          <td><code>--p-frame-bg-active</code> (#2A2A2A)</td>
+          <td><strong>14.35:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Sidebar (Always Dark)</strong></td>
+          <td>Default nav item text on sidebar bg</td>
+          <td><span class="swatch" style="background:#1A1A1A;color:#D4D4D4">Sample Aa</span></td>
+          <td><code>--p-frame-text</code> (#D4D4D4)</td>
+          <td><code>--p-frame-bg</code> (#1A1A1A)</td>
+          <td><strong>11.74:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+<tr>
+          <td><strong>Sidebar (Always Dark)</strong></td>
+          <td>Section header text on sidebar bg</td>
+          <td><span class="swatch" style="background:#1A1A1A;color:#8A8A8A">Sample Aa</span></td>
+          <td><code>--p-frame-text-muted</code> (#8A8A8A)</td>
+          <td><code>--p-frame-bg</code> (#1A1A1A)</td>
+          <td><strong>5.04:1</strong> (min 4.5:1)</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

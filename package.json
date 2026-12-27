@@ -1,0 +1,19 @@
+{
+  "name": "vendora",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"@vendora/*\" dev",
+    "dev:api": "pnpm --filter @vendora/api dev",
+    "dev:web": "pnpm --filter @vendora/web dev",
+    "build": "pnpm --filter @vendora/shared build && pnpm --filter @vendora/api build && pnpm --filter @vendora/web build",
+    "typecheck": "pnpm -r typecheck",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @vendora/api db:migrate",
+    "db:seed": "pnpm --filter @vendora/api db:seed"
+  }
+}

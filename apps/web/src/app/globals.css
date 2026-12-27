@@ -1,0 +1,330 @@
+@import "tailwindcss";
+@import "../../../../packages/tokens/tokens.css";
+
+:root,
+[data-theme="dark"],
+.dark {
+  --background: var(--p-color-bg);
+  --foreground: var(--p-color-text);
+  --card: var(--p-color-bg-surface);
+  --card-foreground: var(--p-color-text);
+  --popover: var(--p-color-bg-surface);
+  --popover-foreground: var(--p-color-text);
+  --primary: var(--p-color-bg-fill-brand);
+  --primary-foreground: var(--p-color-text-brand-on-bg-fill);
+  --secondary: var(--p-color-bg-fill);
+  --secondary-foreground: var(--p-color-text);
+  --muted: var(--p-color-bg-surface-secondary);
+  --muted-foreground: var(--p-color-text-secondary);
+  --accent: var(--p-color-bg-surface-hover);
+  --accent-foreground: var(--p-color-text);
+  --destructive: var(--p-color-bg-fill-critical);
+  --destructive-foreground: var(--p-color-text-on-fill-critical);
+  --border: var(--p-color-border);
+  --border-secondary: var(--p-color-border-secondary);
+  --border-tertiary: var(--p-color-border-tertiary);
+  --input: var(--p-color-border-tertiary);
+  --ring: var(--p-color-border-focus);
+  --radius: var(--p-border-radius-200);
+
+  /* Sidebar tokens */
+  --sidebar: var(--p-color-bg-inverse);
+  --sidebar-foreground: var(--p-color-text-inverse);
+  --sidebar-muted: var(--p-color-text-inverse-secondary);
+  --sidebar-accent: var(--p-color-bg-surface-inverse);
+  --sidebar-accent-hover: var(--p-color-bg-surface-inverse-hover);
+  --sidebar-border: var(--p-color-border-inverse);
+
+  /* Semantic tone pairs */
+  --success: var(--p-color-bg-fill-success);
+  --success-foreground: var(--p-color-text-on-fill-success);
+  --success-subtle: var(--p-color-bg-surface-success);
+  --success-subtle-foreground: var(--p-color-text-success);
+
+  --warning: var(--p-color-bg-fill-warning);
+  --warning-foreground: var(--p-color-text-on-fill-warning);
+  --warning-subtle: var(--p-color-bg-surface-warning);
+  --warning-subtle-foreground: var(--p-color-text-warning);
+
+  --caution-subtle: var(--p-color-bg-surface-caution);
+  --caution-subtle-foreground: var(--p-color-text-caution);
+
+  --critical-subtle: var(--p-color-bg-surface-critical);
+  --critical-subtle-foreground: var(--p-color-text-critical);
+
+  --info: var(--p-color-bg-fill-info);
+  --info-foreground: var(--p-color-text-on-fill-info);
+  --info-subtle: var(--p-color-bg-surface-info);
+  --info-subtle-foreground: var(--p-color-text-info);
+
+  --magic: var(--p-color-bg-fill-magic);
+  --magic-foreground: var(--p-color-text-on-fill-magic);
+  --magic-subtle: var(--p-color-bg-surface-magic);
+  --magic-subtle-foreground: var(--p-color-text-magic);
+
+  --link: var(--p-color-text-link);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-tertiary: var(--border-tertiary);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-hover: var(--sidebar-accent-hover);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-subtle-foreground: var(--success-subtle-foreground);
+
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-subtle-foreground: var(--warning-subtle-foreground);
+
+  --color-caution-subtle: var(--caution-subtle);
+  --color-caution-subtle-foreground: var(--caution-subtle-foreground);
+
+  --color-critical-subtle: var(--critical-subtle);
+  --color-critical-subtle-foreground: var(--critical-subtle-foreground);
+
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-subtle-foreground: var(--info-subtle-foreground);
+
+  --color-magic: var(--magic);
+  --color-magic-foreground: var(--magic-foreground);
+  --color-magic-subtle: var(--magic-subtle);
+  --color-magic-subtle-foreground: var(--magic-subtle-foreground);
+
+  --color-link: var(--link);
+
+  --radius-sm: var(--p-border-radius-150);
+  --radius-md: var(--p-border-radius-200);
+  --radius-lg: var(--p-border-radius-300);
+  --radius-xl: var(--p-border-radius-400);
+}
+
+body {
+  background: var(--p-color-bg);
+  color: var(--p-color-text);
+  font-family: var(--p-font-family-sans);
+  font-size: var(--p-font-size-325);
+  line-height: var(--p-font-line-height-500);
+  font-weight: var(--p-font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Polaris Typography Scale Classes (Section 3.1) */
+.heading-xl {
+  font-size: var(--p-font-size-600);
+  line-height: var(--p-font-line-height-800);
+  font-weight: var(--p-font-weight-bold);
+  letter-spacing: -0.3px;
+}
+
+.heading-lg {
+  font-size: var(--p-font-size-500);
+  line-height: var(--p-font-line-height-600);
+  font-weight: var(--p-font-weight-semibold);
+  letter-spacing: -0.2px;
+}
+
+.heading-md {
+  font-size: var(--p-font-size-350);
+  line-height: var(--p-font-line-height-500);
+  font-weight: var(--p-font-weight-semibold);
+}
+
+.heading-sm {
+  font-size: var(--p-font-size-325);
+  line-height: var(--p-font-line-height-500);
+  font-weight: var(--p-font-weight-semibold);
+}
+
+.heading-xs {
+  font-size: var(--p-font-size-300);
+  line-height: var(--p-font-line-height-400);
+  font-weight: var(--p-font-weight-semibold);
+}
+
+.body-lg {
+  font-size: var(--p-font-size-350);
+  line-height: var(--p-font-line-height-500);
+  font-weight: var(--p-font-weight-regular);
+}
+
+.body-md {
+  font-size: var(--p-font-size-325);
+  line-height: var(--p-font-line-height-500);
+  font-weight: var(--p-font-weight-regular);
+}
+
+.body-sm {
+  font-size: var(--p-font-size-300);
+  line-height: var(--p-font-line-height-400);
+  font-weight: var(--p-font-weight-regular);
+}
+
+.body-xs {
+  font-size: var(--p-font-size-275);
+  line-height: var(--p-font-line-height-300);
+  font-weight: var(--p-font-weight-regular);
+}
+
+.font-medium-p {
+  font-weight: var(--p-font-weight-medium);
+}
+
+.font-semibold-p {
+  font-weight: var(--p-font-weight-semibold);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature 2026 Bevels, Floating Canvas & Elevation Helpers */
+.polaris-card-shadow {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.polaris-popover-shadow {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.polaris-modal-shadow {
+  box-shadow: var(--p-shadow-600);
+}
+
+.sidebar-active-pill {
+  background: rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar-plan-glow {
+  background: radial-gradient(circle at 30% 110%, rgba(41, 132, 90, 0.42), rgba(41, 132, 90, 0.08) 55%, transparent 78%);
+}
+
+.polaris-btn-primary {
+  background-color: var(--primary);
+  background-image: var(--p-gradient-button-primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--p-shadow-button-primary);
+}
+
+.polaris-btn-primary:hover {
+  background-color: var(--p-color-bg-fill-brand-hover);
+}
+
+.polaris-btn-secondary {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+  box-shadow: var(--p-shadow-button);
+}
+
+.polaris-btn-secondary:hover {
+  background-color: var(--p-color-bg-fill-hover);
+}
+
+.page-max-container {
+  max-width: var(--p-page-max-width);
+}
+
+.safe-bottom-pad {
+  padding-bottom: var(--app-safe-area-bottom);
+}
+
+/* Ultra-subtle architectural notebook grid background (low opacity) */
+.vendora-notebook-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 32%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 32%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Smooth radial mask so the 3D globe blends effortlessly into the page with zero hard box edges */
+.globe-soft-mask {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000000 44%, rgba(0, 0, 0, 0.55) 64%, transparent 78%);
+  mask-image: radial-gradient(circle at 50% 50%, #000000 44%, rgba(0, 0, 0, 0.55) 64%, transparent 78%);
+}
+
+/* Alive micro-animation for the Vendora AI bot avatar */
+@keyframes vendora-bot-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  35% {
+    transform: translateY(-2px) rotate(-3deg) scale(1.03);
+  }
+  70% {
+    transform: translateY(0.5px) rotate(2.5deg) scale(1);
+  }
+}
+
+@keyframes vendora-bot-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.vendora-bot-alive {
+  animation: vendora-bot-float 3.8s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vendora-bot-alive:hover {
+  animation-play-state: paused;
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.vendora-bot-ring {
+  animation: vendora-bot-orbit 6s linear infinite;
+}
+
+/* Ultra-thin sleek scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.25) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.25);
+  border-radius: 9999px;
+}
